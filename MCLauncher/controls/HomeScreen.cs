@@ -78,7 +78,7 @@ namespace MCLauncher
 
             if (!Globals.noInternet)
             {
-                String changelog = Globals.client.DownloadString(Globals.changelogUrl).Replace("http://files.codex-ipsa.cz/seasonal/defaultStone.png", Themes.stonePath);
+                String changelog = Globals.client.DownloadString(Globals.changelogUrl).Replace(Globals.defaultStone, Themes.stonePath);
                 webBrowser1.DocumentText = changelog;
 
                 //load announcer

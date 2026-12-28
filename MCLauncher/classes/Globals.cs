@@ -30,39 +30,42 @@ namespace MCLauncher
         public static bool isDebug = false;
 
         //Java manifests
-        public static string javaManifest = $"http://files.codex-ipsa.cz/version/{codebase}/java-manifest.json";
+        public static string javaManifest = $"https://files.codex-ipsa.cz/version/{codebase}/java-manifest.json";
         public static string javaManifestFile = $"{dataPath}\\versions\\java-manifest.json";
-        public static string javaLatest = $"http://files.codex-ipsa.cz/version/{codebase}/java-latest.json";
+        public static string javaLatest = $"https://files.codex-ipsa.cz/version/{codebase}/java-latest.json";
         public static string javaLatestFile = $"{dataPath}\\versions\\java-latest.json";
-        public static string javaInfo = $"http://files.codex-ipsa.cz/version/{codebase}/{{type}}/{{ver}}.json";
-        public static string javaEduManifest = $"http://files.codex-ipsa.cz/version/{codebase}/javaedu-manifest.json";
+        public static string javaInfo = $"https://files.codex-ipsa.cz/version/{codebase}/{{type}}/{{ver}}.json";
+        public static string javaEduManifest = $"https://files.codex-ipsa.cz/version/{codebase}/javaedu-manifest.json";
         public static string javaEduManifestFile = $"{dataPath}\\versions\\javaedu-manifest.json";
 
-        public static string PallasManifest = $"http://files.codex-ipsa.cz/modrepo/manifest.json";
-        public static string JavaInstalls = "http://files.codex-ipsa.cz/jre/manifest.json";
-        public static string Modloaders = "http://files.codex-ipsa.cz/modloaders/{ver}.json";
-        public static string fabricReuploads = $"http://files.codex-ipsa.cz/modloaders/reuploads.json";
+        public static string PallasManifest = $"https://files.codex-ipsa.cz/modrepo/manifest.json";
+        public static string JavaInstalls = "https://files.codex-ipsa.cz/jre/manifest.json";
+        public static string Modloaders = "https://files.codex-ipsa.cz/modloaders/{ver}.json";
+        public static string fabricReuploads = $"https://files.codex-ipsa.cz/modloaders/reuploads.json";
 
         //Xbox manifests
-        public static string x360Manifest = $"http://files.codex-ipsa.cz/version/{codebase}/x360-manifest.json";
+        public static string x360Manifest = $"https://files.codex-ipsa.cz/version/{codebase}/x360-manifest.json";
         public static string x360ManifestFile = $"{dataPath}\\versions\\x360-manifest.json";
-        public static string x360Data = $"http://files.codex-ipsa.cz/version/{codebase}/x360-data.txt";
-        public static string xeniaManifest = $"http://files.codex-ipsa.cz/xenia/manifest.json";
-        public static string xeniaProfile = $"http://files.codex-ipsa.cz/xenia/xenia_profile.zip";
+        public static string x360Data = $"https://files.codex-ipsa.cz/version/{codebase}/x360-data.txt";
+        public static string xeniaManifest = $"https://files.codex-ipsa.cz/xenia/manifest.json";
+        public static string xeniaProfile = $"https://files.codex-ipsa.cz/xenia/xenia_profile.zip";
 
 
         //System
-        public static string updaterUrl = $"http://files.codex-ipsa.cz/update/LauncherUpdater2.exe"; //LauncherUpdater.exe
-        public static string updateInfo = $"http://files.codex-ipsa.cz/update/manifest.json";
-        public static string changelogUrl = $"http://files.codex-ipsa.cz/version/{codebase}/changelog.php";
-        public static string seasonalManifest = $"http://files.codex-ipsa.cz/seasonal/seasons.json";
+        public static string updaterUrl = $"https://files.codex-ipsa.cz/update/LauncherUpdater2.exe"; //LauncherUpdater.exe
+        public static string updateInfo = $"https://files.codex-ipsa.cz/update/manifest.json";
+        public static string changelogUrl = $"https://files.codex-ipsa.cz/version/{codebase}/changelog.php";
+        public static string seasonalManifest = $"https://files.codex-ipsa.cz/seasonal/seasons.json";
 
-        public static string offlineManifest = $"http://files.codex-ipsa.cz/offline.json";
+        public static string offlineManifest = $"https://files.codex-ipsa.cz/offline.json";
 
-        public static string languageList = $"http://files.codex-ipsa.cz/lang/manifest.json";
-        public static string languageJson = $"http://lang.codex-ipsa.cz/{{selected}}.json";
+        public static string languageList = $"https://files.codex-ipsa.cz/lang/manifest.json";
+        public static string languageJson = $"https://lang.codex-ipsa.cz/{{selected}}.json";
+
+        //Theme
+        public static string defaultStone = $"https://files.codex-ipsa.cz/seasonal/defaultStone.png";
 
         //announcer feature
-        public static string announcerUrl = $"http://files.codex-ipsa.cz/version/{codebase}/announcer.txt";
+        public static string announcerUrl = $"https://files.codex-ipsa.cz/version/{codebase}/announcer.txt";
     }
 }

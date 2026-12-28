@@ -81,7 +81,7 @@ namespace MCLauncher.classes
                 stone = Properties.Resources.stone;
                 dirt = Properties.Resources.dirt;
 
-                stonePath = "http://files.codex-ipsa.cz/seasonal/defaultStone.png";
+                stonePath = Globals.defaultStone;
                 Logger.Info("[Theme]", "Default theme loaded!");
             }
             //and if everything goes well, load theme textures to Image()
