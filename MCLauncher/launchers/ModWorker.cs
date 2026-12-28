@@ -1,4 +1,5 @@
-﻿using MCLauncher.forms;
+﻿using MCLauncher.classes;
+using MCLauncher.forms;
 using MCLauncher.json.api;
 using MCLauncher.json.launcher;
 using Newtonsoft.Json;
@@ -74,7 +75,7 @@ namespace MCLauncher.launchers
                     VersionJson vj = JsonConvert.DeserializeObject<VersionJson>(modVerManifest);
 
                     if (!File.Exists($"{Globals.dataPath}\\versions\\java\\{vj.version}.jar"))
-                        Globals.client.DownloadFile(vj.url, $"{Globals.dataPath}\\versions\\java\\{vj.version}.jar");
+                        Http.downloadFile(vj.url, $"{Globals.dataPath}\\versions\\java\\{vj.version}.jar");
 
                     clientPath = $"{Globals.dataPath}\\versions\\java\\{vj.version}.jar";
                     break;
@@ -241,7 +242,7 @@ namespace MCLauncher.launchers
                     else if (entry.json != null && entry.json != String.Empty)
                     {
                         if (!File.Exists($"{Globals.dataPath}\\data\\json\\{entry.json}.json"))
-                            Globals.client.DownloadFile(Globals.javaInfo.Replace("{type}", "java").Replace("{ver}", entry.json), $"{Globals.dataPath}\\data\\json\\{entry.json}.json");
+                            Http.downloadFile(Globals.javaInfo.Replace("{type}", "java").Replace("{ver}", entry.json), $"{Globals.dataPath}\\data\\json\\{entry.json}.json");
 
                         manifestPath = $"{Globals.dataPath}\\data\\json\\{entry.json}.json";
                         break;

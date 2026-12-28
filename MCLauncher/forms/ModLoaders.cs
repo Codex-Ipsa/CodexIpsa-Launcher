@@ -1,4 +1,5 @@
-﻿using MCLauncher.controls;
+﻿using MCLauncher.classes;
+using MCLauncher.controls;
 using MCLauncher.json.api;
 using MCLauncher.launchers.fabric;
 using System;
@@ -123,7 +124,7 @@ namespace MCLauncher.forms
                 //json based
                 if (forge.type == "json")
                 {
-                    String forgeManifest = Globals.client.DownloadString(forge.json);
+                    String forgeManifest = Http.downloadString(forge.json);
                     forgeManifest = forgeManifest.Replace("{forgeVer}", forge.id).Replace("{forgeUrl}", forge.url).Replace("{forgeSize}", forge.size.ToString());
                     File.WriteAllText($"{Globals.dataPath}\\instance\\{instanceName}\\jarmods\\minecraftforge-{forge.id}.json", forgeManifest);
 
@@ -143,7 +144,7 @@ namespace MCLauncher.forms
                     if (forge.json != null)
                     {
                         String fileName = forge.json.Substring(forge.json.LastIndexOf('/') + 1);
-                        Globals.client.DownloadFile(forge.json, $"{Globals.dataPath}\\data\\json\\{fileName}");
+                        Http.downloadFile(forge.json, $"{Globals.dataPath}\\data\\json\\{fileName}");
                         jsonToAdd = fileName.Replace(".json", "");
                     }
 

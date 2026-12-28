@@ -300,7 +300,7 @@ namespace MCLauncher.controls
 
         public void DownloadJava(int targetMajor)
         {
-            string jsonData = Globals.client.DownloadString(Globals.JavaInstalls);
+            string jsonData = Http.downloadString(Globals.JavaInstalls);
             List<javaInstallsManifest> data = JsonConvert.DeserializeObject<List<javaInstallsManifest>>(jsonData);
             foreach (var vers in data)
             {

@@ -32,7 +32,7 @@ namespace MCLauncher.classes
             Directory.CreateDirectory($"{Globals.dataPath}\\emulator\\xenia\\");
             if (!Globals.noInternet)
             {
-                var xm = JsonConvert.DeserializeObject<XeniaManifest>(Globals.client.DownloadString(Globals.xeniaManifest));
+                var xm = JsonConvert.DeserializeObject<XeniaManifest>(Http.downloadString(Globals.xeniaManifest));
                 if (File.Exists($"{Globals.dataPath}\\emulator\\xenia\\version.cfg"))
                 {
                     File.Move($"{Globals.dataPath}\\emulator\\xenia\\version.cfg", $"{Globals.dataPath}\\emulator\\xenia\\version");
@@ -60,7 +60,7 @@ namespace MCLauncher.classes
             string data = File.ReadAllText($"{Globals.dataPath}\\instance\\{profileName}\\instance.json");
             var dj = JsonConvert.DeserializeObject<InstanceJson>(data);
 
-            string url = Globals.client.DownloadString(Globals.x360Data) + dj.version + ".zip";
+            string url = Http.downloadString(Globals.x360Data) + dj.version + ".zip";
 
             Directory.CreateDirectory($"{Globals.dataPath}\\versions\\x360\\");
             if (!Directory.Exists($"{Globals.dataPath}\\versions\\x360\\{dj.version}"))
@@ -132,7 +132,7 @@ namespace MCLauncher.classes
                 //download base
                 if (!Directory.Exists($"{Globals.dataPath}\\versions\\x360\\tu0"))
                 {
-                    DownloadProgress.url = Globals.client.DownloadString(Globals.x360Data) + "tu0.zip";
+                    DownloadProgress.url = Http.downloadString(Globals.x360Data) + "tu0.zip";
                     DownloadProgress.savePath = $"{Globals.dataPath}\\versions\\x360\\tu0.zip";
                     DownloadProgress download = new DownloadProgress();
                     download.ShowDialog();

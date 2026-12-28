@@ -78,11 +78,11 @@ namespace MCLauncher
 
             if (!Globals.noInternet)
             {
-                String changelog = Globals.client.DownloadString(Globals.changelogUrl).Replace(Globals.defaultStone, Themes.stonePath);
+                String changelog = Http.downloadString(Globals.changelogUrl).Replace(Globals.defaultStone, Themes.stonePath);
                 webBrowser1.DocumentText = changelog;
 
                 //load announcer
-                String announcer = Globals.client.DownloadString(Globals.announcerUrl);
+                String announcer = Http.downloadString(Globals.announcerUrl);
                 Logger.Info("[HomeScreen]", $"announcer text: \"{announcer}\"");
                 if (!String.IsNullOrWhiteSpace(announcer))
                 {

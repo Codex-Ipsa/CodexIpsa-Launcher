@@ -15,8 +15,8 @@ namespace MCLauncher
         //Manual
         public static string codebase = "0.4.0"; //0.4.0-lftest //0.3.7
         public static string branch = "stable"; //stable //dev //experimental //omega13 //dev-instances //pallas-testing
-        public static string verCurrent = "0.4.3"; //Change this on release
-        public static string verDisplay = "0.4.3"; //Change this on release
+        public static string verCurrent = "0.4.3_01"; //Change this on release
+        public static string verDisplay = "0.4.3_01"; //Change this on release
 
         //Paths
         public static string currentPath = Directory.GetCurrentDirectory();

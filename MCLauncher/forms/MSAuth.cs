@@ -277,7 +277,7 @@ namespace MCLauncher
 
             try
             {
-                String myIP = Globals.client.DownloadString("http://checkip.amazonaws.com/");
+                String myIP = Http.downloadString("http://checkip.amazonaws.com/");
                 myIP = myIP.Replace("\n", String.Empty);
 
                 var hash = new SHA1Managed().ComputeHash(Encoding.UTF8.GetBytes(myIP));

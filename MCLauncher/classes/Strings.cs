@@ -1,4 +1,5 @@
-﻿using MCLauncher.controls;
+﻿using MCLauncher.classes;
+using MCLauncher.controls;
 using MCLauncher.json.api;
 using Newtonsoft.Json;
 using System;
@@ -91,7 +92,7 @@ namespace MCLauncher
         //exports language jsons for translators
         public static void exportLangJson()
         {
-            String langList = Globals.client.DownloadString(Globals.languageList);
+            String langList = Http.downloadString(Globals.languageList);
             byte[] jsonArr = Encoding.Default.GetBytes(langList);
             string langData = Encoding.UTF8.GetString(jsonArr);
             List<LanguagesJson> lang = JsonConvert.DeserializeObject<List<LanguagesJson>>(langData);
@@ -100,7 +101,7 @@ namespace MCLauncher
             {
                 string url = Globals.languageJson.Replace("{selected}", langObj.title.ToLower());
                 
-                string json = Globals.client.DownloadString(url);
+                string json = Http.downloadString(url);
                 byte[] jsonArr2 = Encoding.Default.GetBytes(json);
                 string newJson = Encoding.UTF8.GetString(jsonArr2);
 

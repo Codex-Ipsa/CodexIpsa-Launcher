@@ -86,7 +86,7 @@ namespace MCLauncher.classes
             {
                 try
                 {
-                    Globals.client.DownloadFile(Globals.javaInfo.Replace("{type}", ij.edition).Replace("{ver}", version), $"{Globals.dataPath}\\data\\json\\{version}.json");
+                    Http.downloadFile(Globals.javaInfo.Replace("{type}", ij.edition).Replace("{ver}", version), $"{Globals.dataPath}\\data\\json\\{version}.json");
                 }
                 catch (System.Net.WebException)
                 {
@@ -111,7 +111,7 @@ namespace MCLauncher.classes
                 if (manifestPath.Contains("http"))
                 {
                     string fileName = manifestPath.Substring(manifestPath.LastIndexOf('/') + 1).Replace(".json", "");
-                    Globals.client.DownloadFile(manifestPath, $"{Globals.dataPath}\\data\\json\\{fileName}.json");
+                    Http.downloadFile(manifestPath, $"{Globals.dataPath}\\data\\json\\{fileName}.json");
                     manifestPath = $"{Globals.dataPath}\\data\\json\\{fileName}.json";
                 }
             }
@@ -145,7 +145,7 @@ namespace MCLauncher.classes
 
             //download game jar
             if (!File.Exists($"{Globals.dataPath}\\versions\\java\\{vj.version}.jar"))
-                Globals.client.DownloadFile(vj.url, $"{Globals.dataPath}\\versions\\java\\{vj.version}.jar");
+                Http.downloadFile(vj.url, $"{Globals.dataPath}\\versions\\java\\{vj.version}.jar");
 
             //create mod patch and info
             var modInfo = ModWorker.createJarPatch(instanceName);
@@ -238,7 +238,7 @@ namespace MCLauncher.classes
 
                 if (!File.Exists($"{Globals.dataPath}\\libs\\{libName}.jar"))
                 {
-                    Globals.client.DownloadFile(lib.url, $"{Globals.dataPath}\\libs\\{libName}.jar");
+                    Http.downloadFile(lib.url, $"{Globals.dataPath}\\libs\\{libName}.jar");
                 }
                 else
                 {
@@ -248,7 +248,7 @@ namespace MCLauncher.classes
                     {
                         //delete and redownload
                         File.Delete($"{Globals.dataPath}\\libs\\{libName}.jar");
-                        Globals.client.DownloadFile(lib.url, $"{Globals.dataPath}\\libs\\{libName}.jar");
+                        Http.downloadFile(lib.url, $"{Globals.dataPath}\\libs\\{libName}.jar");
                     }
                 }
 
@@ -330,7 +330,7 @@ namespace MCLauncher.classes
                         {
                             Logger.Info("[JavaLauncher]", $"Downloading supplement {sup.name}...");
                             Directory.CreateDirectory(supPath);
-                            Globals.client.DownloadFile(sup.url, supPath + sup.name);
+                            Http.downloadFile(sup.url, supPath + sup.name);
                         }
 
                         if (sup.extract == true)
@@ -392,7 +392,7 @@ namespace MCLauncher.classes
                 string hash = vj.logging.Substring(0, vj.logging.LastIndexOf('/') - 1);
                 hash = hash.Substring(hash.LastIndexOf('/') + 1);
                 if (!Globals.noInternet)
-                    Globals.client.DownloadFile(vj.logging, $"{Globals.dataPath}\\libs\\logging\\{fileName}");
+                    Http.downloadFile(vj.logging, $"{Globals.dataPath}\\libs\\logging\\{fileName}");
                 proc.StartInfo.Arguments += $"-Dlog4j.configurationFile=\"{Globals.dataPath}\\libs\\logging\\{fileName}\" ";
             }
 

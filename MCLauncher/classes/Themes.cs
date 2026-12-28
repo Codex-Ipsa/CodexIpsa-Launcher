@@ -25,7 +25,7 @@ namespace MCLauncher.classes
             //if seasonal theme
             if (!Settings.sj.seasonalOptout && !Globals.noInternet)
             {
-                String seasonalManifest = Globals.client.DownloadString(Globals.seasonalManifest);
+                String seasonalManifest = Http.downloadString(Globals.seasonalManifest);
                 List<ThemesJson> tjl = JsonConvert.DeserializeObject<List<ThemesJson>>(seasonalManifest);
 
                 DateTime dt = DateTime.UtcNow;
@@ -39,7 +39,7 @@ namespace MCLauncher.classes
                             if (Directory.Exists($"{Globals.dataPath}\\themes\\{tj.id}\\"))
                                 Directory.Delete($"{Globals.dataPath}\\themes\\{tj.id}\\", true);
 
-                            Globals.client.DownloadFile(tj.url, $"{Globals.dataPath}\\themes\\{tj.id}.zip");
+                            Http.downloadFile(tj.url, $"{Globals.dataPath}\\themes\\{tj.id}.zip");
                             ZipFile.ExtractToDirectory($"{Globals.dataPath}\\themes\\{tj.id}.zip", $"{Globals.dataPath}\\themes\\{tj.id}\\");
                             File.Delete($"{Globals.dataPath}\\themes\\{tj.id}.zip");
 

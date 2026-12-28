@@ -1,4 +1,5 @@
-﻿using MCLauncher.forms;
+﻿using MCLauncher.classes;
+using MCLauncher.forms;
 using MCLauncher.json.api;
 using MCLauncher.json.fabric;
 using Newtonsoft.Json;
@@ -60,7 +61,7 @@ namespace MCLauncher.launchers.fabric
 
         private static List<FabricGameJson> getFabricJson(String url)
         {
-            String manifest = Globals.client.DownloadString(url);
+            String manifest = Http.downloadString(url);
 
             return JsonConvert.DeserializeObject<List<FabricGameJson>>(manifest);
         }
@@ -72,7 +73,7 @@ namespace MCLauncher.launchers.fabric
             String fabricVersion = getFabricName(version);
 
             //get loader manifest
-            String manifest = Globals.client.DownloadString($"{getMetaUrl(loaderType)}/versions/loader/{fabricVersion}");
+            String manifest = Http.downloadString($"{getMetaUrl(loaderType)}/versions/loader/{fabricVersion}");
             List<FabricLoaderJson> lj = JsonConvert.DeserializeObject<List<FabricLoaderJson>>(manifest);
 
             //add loader vers to list
@@ -93,7 +94,7 @@ namespace MCLauncher.launchers.fabric
             {
                 return "null";
             }
-            String manifest = Globals.client.DownloadString(Globals.fabricReuploads);
+            String manifest = Http.downloadString(Globals.fabricReuploads);
             List<FabricReuploadsJson> frj = JsonConvert.DeserializeObject<List<FabricReuploadsJson>>(manifest);
 
             //check for names
@@ -115,11 +116,11 @@ namespace MCLauncher.launchers.fabric
             String fabricVersion = getFabricName(gameVersion);
 
             //get fabric ver json
-            string versionInfo = Globals.client.DownloadString($"{getMetaUrl(loaderType)}/versions/loader/{fabricVersion}/{loaderVersion}/profile/json");
+            string versionInfo = Http.downloadString($"{getMetaUrl(loaderType)}/versions/loader/{fabricVersion}/{loaderVersion}/profile/json");
             FabricVersionJson fabricJson = JsonConvert.DeserializeObject<FabricVersionJson>(versionInfo);
 
             //get ipsa ver json
-            string ipsaManifest = Globals.client.DownloadString(Globals.javaInfo.Replace("{type}", "java").Replace("{ver}", gameVersion));
+            string ipsaManifest = Http.downloadString(Globals.javaInfo.Replace("{type}", "java").Replace("{ver}", gameVersion));
             VersionJson ipsaJson = JsonConvert.DeserializeObject<VersionJson>(ipsaManifest);
 
             //replace ipsa info with fabric stuff

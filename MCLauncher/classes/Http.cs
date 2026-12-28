@@ -99,5 +99,22 @@ namespace MCLauncher.classes
             var respString = new StreamReader(resp.GetResponseStream()).ReadToEnd();
             return respString;
         }
+
+        public static String downloadString(String url)
+        {
+            //useragent!!
+            Globals.client.Headers.Add("User-Agent", $"CodexIpsa/{Globals.verCurrent}");
+
+            String temp = Globals.client.DownloadString(url);
+            return temp;
+        }
+
+        public static void downloadFile(String url, String fileName)
+        {
+            //useragent!!
+            Globals.client.Headers.Add("User-Agent", $"CodexIpsa/{Globals.verCurrent}");
+
+            Globals.client.DownloadFile(url, fileName);
+        }
     }
 }

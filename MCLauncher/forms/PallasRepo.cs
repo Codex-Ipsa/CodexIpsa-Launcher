@@ -1,4 +1,5 @@
-﻿using MCLauncher.controls;
+﻿using MCLauncher.classes;
+using MCLauncher.controls;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -35,7 +36,7 @@ namespace MCLauncher.forms
             modListView.SmallImageList.ColorDepth = ColorDepth.Depth16Bit;
 
             //get avvailable mods
-            string pallasManifest = Globals.client.DownloadString(Globals.PallasManifest);
+            string pallasManifest = Http.downloadString(Globals.PallasManifest);
             pallasMods = JsonConvert.DeserializeObject<List<PallasManifest>>(pallasManifest);
 
             int i = 0;
@@ -66,7 +67,7 @@ namespace MCLauncher.forms
                 webBrowser1.Navigate(new Uri($"http://pallas.dejvoss.cz/{id}/info.html"));
 
                 //load versions
-                string pallasVersion = Globals.client.DownloadString($"http://pallas.dejvoss.cz/{id}/manifest.json");
+                string pallasVersion = Http.downloadString($"http://pallas.dejvoss.cz/{id}/manifest.json");
                 pallasVersions = JsonConvert.DeserializeObject<List<PallasVersion>>(pallasVersion);
                 int latestVer = 0;
                 int x = 0;
@@ -118,7 +119,7 @@ namespace MCLauncher.forms
                     DownloadProgress dp = new DownloadProgress();
                     dp.ShowDialog();
 
-                    Globals.client.DownloadFile(Globals.javaInfo.Replace("{ver}", json).Replace("{type}", "java"), $"{Globals.dataPath}\\data\\json\\{json}.json");
+                    Http.downloadFile(Globals.javaInfo.Replace("{ver}", json).Replace("{type}", "java"), $"{Globals.dataPath}\\data\\json\\{json}.json");
                     theModsGui.addModList(name, version, $"{id}-{version}.zip", type, json);
                 }
                 else //assume it's a json type mod if there's no url
@@ -129,7 +130,7 @@ namespace MCLauncher.forms
                         theModsGui.removeModList($"{id}-{version}.zip");
                     }
 
-                    Globals.client.DownloadFile(Globals.javaInfo.Replace("{ver}", json).Replace("{type}", "java"), $"{Globals.dataPath}\\instance\\{theModsGui.instanceName}\\jarmods\\{id}-{version}.json");
+                    Http.downloadFile(Globals.javaInfo.Replace("{ver}", json).Replace("{type}", "java"), $"{Globals.dataPath}\\instance\\{theModsGui.instanceName}\\jarmods\\{id}-{version}.json");
                     theModsGui.addModList(name, version, $"{id}-{version}.zip", type, json);
                 }
 
@@ -171,7 +172,7 @@ namespace MCLauncher.forms
 
         public static string[] checkForUpdate(String instanceName, string checkName, string checkVersion)
         {
-            string pallasManifest = Globals.client.DownloadString(Globals.PallasManifest);
+            string pallasManifest = Http.downloadString(Globals.PallasManifest);
             List<PallasManifest> pallasMods = JsonConvert.DeserializeObject<List<PallasManifest>>(pallasManifest);
 
             foreach (PallasManifest mod in pallasMods)
@@ -183,7 +184,7 @@ namespace MCLauncher.forms
                         return null;
                     }
 
-                    string pallasVersion = Globals.client.DownloadString($"http://pallas.dejvoss.cz/{mod.id}/manifest.json");
+                    string pallasVersion = Http.downloadString($"http://pallas.dejvoss.cz/{mod.id}/manifest.json");
                     List<PallasVersion> pallasVersions = JsonConvert.DeserializeObject<List<PallasVersion>>(pallasVersion);
                     foreach (PallasVersion ver in pallasVersions)
                     {
@@ -242,7 +243,7 @@ namespace MCLauncher.forms
             DownloadProgress dp = new DownloadProgress();
             dp.ShowDialog();
 
-            Globals.client.DownloadFile(Globals.javaInfo.Replace("{ver}", ver.json).Replace("{type}", "java"), $"{Globals.dataPath}\\data\\json\\{ver.json}.json");
+            Http.downloadFile(Globals.javaInfo.Replace("{ver}", ver.json).Replace("{type}", "java"), $"{Globals.dataPath}\\data\\json\\{ver.json}.json");
             theModsGui.addModList(mod.name, ver.version, $"{mod.id}-{ver.version}.zip", ver.type, ver.json);
             HomeScreen.selectedVersion = $"{mod.name} {ver.version}";
             HomeScreen.Instance.lblReady.Text = Strings.sj.lblReady.Replace("{verInfo}", HomeScreen.selectedVersion);

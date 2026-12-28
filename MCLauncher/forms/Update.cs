@@ -1,4 +1,5 @@
-﻿using MCLauncher.controls;
+﻿using MCLauncher.classes;
+using MCLauncher.controls;
 using System;
 using System.Diagnostics;
 using System.Net;
@@ -41,10 +42,7 @@ namespace MCLauncher
 
         public static void DownloadUpdate(string url)
         {
-            using (var client = new WebClient())
-            {
-                client.DownloadFile(Globals.updaterUrl, $"{Globals.currentPath}\\LauncherUpdater.exe");
-            }
+            Http.downloadFile(Globals.updaterUrl, $"{Globals.currentPath}\\LauncherUpdater.exe");
 
             var processU = new Process
             {

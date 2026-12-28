@@ -72,7 +72,7 @@ namespace MCLauncher
             //check for internet
             try
             {
-                string offjson = Globals.client.DownloadString(Globals.offlineManifest);
+                string offjson = Http.downloadString(Globals.offlineManifest);
                 OfflineJson oj = JsonConvert.DeserializeObject<OfflineJson>(offjson);
                 if (oj.offline)
                 {
@@ -92,7 +92,7 @@ namespace MCLauncher
 
             if (!Globals.noInternet)
             {
-                string jsonUpd = Globals.client.DownloadString(Globals.updateInfo);
+                string jsonUpd = Http.downloadString(Globals.updateInfo);
                 List<UpdateJson> dataUpd = JsonConvert.DeserializeObject<List<UpdateJson>>(jsonUpd);
 
                 foreach (var vers in dataUpd)
@@ -117,10 +117,10 @@ namespace MCLauncher
             //always download version manifests for later offline usage
             if (!Globals.noInternet)
             {
-                Globals.client.DownloadFile(Globals.javaManifest, Globals.javaManifestFile);
-                Globals.client.DownloadFile(Globals.javaLatest, Globals.javaLatestFile);
-                Globals.client.DownloadFile(Globals.javaEduManifest, Globals.javaEduManifestFile);
-                Globals.client.DownloadFile(Globals.x360Manifest, Globals.x360ManifestFile);
+                Http.downloadFile(Globals.javaManifest, Globals.javaManifestFile);
+                Http.downloadFile(Globals.javaLatest, Globals.javaLatestFile);
+                Http.downloadFile(Globals.javaEduManifest, Globals.javaEduManifestFile);
+                Http.downloadFile(Globals.x360Manifest, Globals.x360ManifestFile);
             }
 
             //load theme
