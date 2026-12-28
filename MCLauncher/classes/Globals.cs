@@ -60,7 +60,7 @@ namespace MCLauncher
         public static string offlineManifest = $"https://files.codex-ipsa.cz/offline.json";
 
         public static string languageList = $"https://files.codex-ipsa.cz/lang/manifest.json";
-        public static string languageJson = $"https://lang.codex-ipsa.cz/{{selected}}.json";
+        public static string languageJson = $"http://lang.codex-ipsa.cz/{{selected}}.json"; //HTTP here! cuz it's on github
 
         //Theme
         public static string defaultStone = $"https://files.codex-ipsa.cz/seasonal/defaultStone.png";
